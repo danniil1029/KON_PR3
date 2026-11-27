@@ -1,0 +1,82 @@
+[
+  {
+    "command": "LOAD_CONST",
+    "operand": 10
+  },
+  {
+    "command": "WRITE",
+    "operand": 256
+  },
+  {
+    "command": "LOAD_CONST",
+    "operand": 20
+  },
+  {
+    "command": "WRITE",
+    "operand": 257
+  },
+  {
+    "command": "LOAD_CONST",
+    "operand": 30
+  },
+  {
+    "command": "WRITE",
+    "operand": 258
+  },
+  {
+    "command": "LOAD_CONST",
+    "operand": 40
+  },
+  {
+    "command": "WRITE",
+    "operand": 259
+  },
+  {
+    "command": "LOAD_CONST",
+    "operand": 50
+  },
+  {
+    "command": "WRITE",
+    "operand": 260
+  },
+  {
+    "command": "READ",
+    "operand": 256
+  },
+  {
+    "command": "WRITE",
+    "operand": 300
+  },
+  {
+    "command": "READ",
+    "operand": 257
+  },
+  {
+    "command": "WRITE",
+    "operand": 301
+  },
+  {
+    "command": "READ",
+    "operand": 258
+  },
+  {
+    "command": "WRITE",
+    "operand": 302
+  },
+  {
+    "command": "READ",
+    "operand": 259
+  },
+  {
+    "command": "WRITE",
+    "operand": 303
+  },
+  {
+    "command": "READ",
+    "operand": 260
+  },
+  {
+    "command": "WRITE",
+    "operand": 304
+  }
+]
