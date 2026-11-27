@@ -1,0 +1,12 @@
+[
+  {"command": "LOAD_CONST", "operand": 524288},
+  {"command": "WRITE", "operand": 256},
+  {"command": "LOAD_CONST", "operand": 12},
+  {"command": "ROL", "operand": 256},
+  {"command": "LOAD_CONST", "operand": 1},
+  {"command": "ROL", "operand": 256},
+  {"command": "LOAD_CONST", "operand": 5},
+  {"command": "WRITE", "operand": 257},
+  {"command": "LOAD_CONST", "operand": 2},
+  {"command": "ROL", "operand": 257}
+]

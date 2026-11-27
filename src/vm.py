@@ -1,5 +1,6 @@
 """Виртуальная машина с аккумулятором и общей памятью команд и данных."""
 
+from .alu import rol32
 from .codec import decode_instruction
 from .isa import (
     ADDRESS_SPACE,
@@ -36,7 +37,7 @@ class Machine:
             raise ValueError(f"Адрес {address} находится за пределами памяти.")
 
     def execute(self, instruction):
-        """Выполнить загрузку константы, чтение либо запись."""
+        """Выполнить команду с аккумулятором или ячейкой памяти."""
         opcode = instruction["A"]
         operand = instruction["B"]
         if opcode == OPCODES["LOAD_CONST"]:
@@ -47,8 +48,10 @@ class Machine:
             self.accumulator = self.memory[operand]
         elif opcode == OPCODES["WRITE"]:
             self.memory[operand] = self.accumulator
-        else:
-            raise ValueError("Команда ROL будет добавлена на этапе 4.")
+        elif opcode == OPCODES["ROL"]:
+            self.memory[operand] = rol32(
+                self.memory[operand], self.accumulator
+            )
 
     def run(self, trace=False):
         """Читать и декодировать очередную команду прямо из общей памяти."""
