@@ -15,8 +15,9 @@ class Machine:
     """Исполнять команды, загруженные в начало единого массива памяти."""
 
     def __init__(self, program, memory_size=DEFAULT_MEMORY_SIZE):
-        """Создать память и загрузить каждую команду как одно 32-битное слово."""
-        if type(memory_size) is not int or not 0 < memory_size <= ADDRESS_SPACE:
+        """Создать общую память и загрузить команды как 32-битные слова."""
+        valid_size = type(memory_size) is int
+        if not valid_size or not 0 < memory_size <= ADDRESS_SPACE:
             raise ValueError(f"Размер памяти: от 1 до {ADDRESS_SPACE} слов.")
         if len(program) % COMMAND_BYTES:
             raise ValueError("Размер программы должен быть кратен 4 байтам.")

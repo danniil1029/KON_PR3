@@ -40,7 +40,8 @@ def execute(args):
     instructions, data = assemble_file(args.source, args.output)
     if args.test:
         for item in instructions:
-            print(", ".join(f"0x{byte:02X}" for byte in encode_instruction(item)))
+            data_bytes = encode_instruction(item)
+            print(", ".join(f"0x{byte:02X}" for byte in data_bytes))
     print(f"Размер двоичного файла: {len(data)} байт")
 
 

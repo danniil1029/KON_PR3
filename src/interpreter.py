@@ -44,7 +44,7 @@ def add_arguments(parser):
     parser.add_argument("program", help="Двоичный файл программы")
     parser.add_argument("output", help="Выходной дамп CSV")
     parser.add_argument("--start", type=int, required=True, help="Первый адрес")
-    parser.add_argument("--end", type=int, required=True, help="Последний адрес")
+    parser.add_argument("--end", type=int, required=True, help="Конечный адрес")
     parser.add_argument("--memory-size", type=int, default=DEFAULT_MEMORY_SIZE)
     parser.add_argument("--trace", action="store_true", help="Показать команды")
 
