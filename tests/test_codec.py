@@ -2,6 +2,7 @@
 
 import unittest
 
+from src.isa import OPCODES
 from src.codec import decode_instruction, encode_instruction, encode_program
 
 SPEC = [
@@ -33,7 +34,7 @@ class CodecTests(unittest.TestCase):
     def test_roundtrip_boundaries(self):
         """Минимальные и максимальные поля проходят прямой и обратный путь."""
         for opcode in [4, 8, 5, 3]:
-            bits = 20 if opcode == 4 else 23
+            bits = 20 if opcode == OPCODES["LOAD_CONST"] else 23
             for operand in [0, (1 << bits) - 1]:
                 fields = {"A": opcode, "B": operand}
                 self.assertEqual(

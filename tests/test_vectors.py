@@ -2,6 +2,7 @@
 
 import unittest
 
+from src.isa import OPCODES
 from src.codec import encode_program
 from src.demo import ROOT, load_cases
 from src.parser import read_source
@@ -34,7 +35,7 @@ class VectorTests(unittest.TestCase):
         self.assertEqual(case["expected"], expected)
         self.assertEqual(machine.memory[256:265], case["first"])
         self.assertEqual(machine.memory[300:309], expected)
-        self.assertEqual(sum(item["A"] == 3 for item in instructions), 9)
+        self.assertEqual(sum(item["A"] == OPCODES["ROL"] for item in instructions), 9)
 
 
 if __name__ == "__main__":
